@@ -10,7 +10,7 @@ A [T3 Code](https://t3.codes) theme generated from the shared palette: Nebruma D
 
 `themes/nebruma.json` uses T3 Code's theme format (`name`, `appearance`, `canvas`, `accent`, `colors`, `variants`).
 
-The simplest way to install it: ask the T3 Code agent to apply it, for example *"apply the theme in ~/git/nebruma/t3code/themes/nebruma.json as nebruma"*. That publishes it to `~/.t3/userdata/themes/` and switches to it. Choose light, dark or system appearance in T3 Code's settings.
+The simplest way to install it: clone this repository (`git clone https://github.com/nebruma/t3code`), then ask the T3 Code agent to apply it, for example *"apply the theme in t3code/themes/nebruma.json as nebruma"*. That publishes it to `~/.t3/userdata/themes/` and switches to it. Choose light, dark or system appearance in T3 Code's settings.
 
 ## Develop
 
