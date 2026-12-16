@@ -56,6 +56,8 @@ const PAIRS = [
   ["sidebarForeground", "sidebar", 4.5],
   ["sidebarMutedForeground", "sidebar", 4.5],
   ["sidebarMutedForeground", "sidebarRowSelected", 4.5],
+  ["secondaryLabel", "sidebar", 4.5],
+  ["secondaryLabel", "sidebarRowSelected", 4.5],
   ["terminalForeground", "terminalSelection", 4.5],
   ["focus", "canvas", 3],
 ];
@@ -66,6 +68,29 @@ test("text roles meet contrast minimums in both appearances", () => {
     for (const [fg, bg, min] of PAIRS) {
       const ratio = contrast(roles[fg], roles[bg]);
       assert.ok(ratio >= min, `${mode}: ${fg} ${roles[fg]} on ${bg} ${roles[bg]} = ${ratio.toFixed(2)} < ${min}`);
+    }
+  }
+});
+
+// Blend fg over bg at the given opacity, as CSS does for text-x/75.
+function over(fg, bg, alpha) {
+  const ch = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
+  return "#" + [1, 3, 5]
+    .map((i) => Math.round(ch(fg, i) * alpha + ch(bg, i) * (1 - alpha)).toString(16).padStart(2, "0"))
+    .join("");
+}
+
+// Sidebar thread rows: the title (sidebarForeground, 75% when read) must stand
+// out from the project, machine and time labels (secondaryLabel).
+test("thread titles outrank their metadata labels in the sidebar", () => {
+  const data = JSON.parse(readFileSync(join(root, "themes", "nebruma.json"), "utf8"));
+  for (const [mode, r] of Object.entries(data.variants)) {
+    for (const bg of [r.sidebar, r.sidebarRowSelected]) {
+      const label = contrast(r.secondaryLabel, bg);
+      const title = contrast(r.sidebarForeground, bg);
+      const readTitle = contrast(over(r.sidebarForeground, bg, 0.75), bg);
+      assert.ok(title >= label * 1.5, `${mode}: title ${title.toFixed(2)} vs label ${label.toFixed(2)} on ${bg}`);
+      assert.ok(readTitle > label * 1.1, `${mode}: read title ${readTitle.toFixed(2)} vs label ${label.toFixed(2)} on ${bg}`);
     }
   }
 });

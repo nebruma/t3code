@@ -20,6 +20,8 @@ function roles(f) {
   const stateText = (hex) => (f.dark ? hex : mix(hex, c.text, 0.15));
   const borderStrong = mix(c.surface2, c.overlay0, 0.8);
   const borderSubtle = mix(c.surface2, c.overlay0, 0.45);
+  // Muted row text also shows on the selected row (sel); dark needs a lift for 4.5:1.
+  const sidebarMuted = f.dark ? mix(c.comment, c.subtext, 0.4) : c.comment;
   return {
     canvas: c.base,
     chrome: c.mantle,
@@ -46,7 +48,8 @@ function roles(f) {
     // Placeholder and muted icons sit on raised surfaces (composer, menus); overlay1
     // gave 2.95:1 there. comment keeps them >= 4.4:1, like T3 Code's own palettes.
     placeholder: c.comment,
-    secondaryLabel: c.subtext,
+    // Thread-row metadata (project, machine, time). Keep it below the title.
+    secondaryLabel: sidebarMuted,
     iconMuted: c.comment,
     error: s.error,
     errorForeground: stateText(s.error),
@@ -71,9 +74,10 @@ function roles(f) {
     searchMatchActiveBackground: f.ui.search,
     searchMatchActiveForeground: onAccent,
     sidebar: c.mantle,
-    sidebarForeground: c.subtext,
-    // Muted row text also shows on the selected row (sel); dark needs a lift for 4.5:1.
-    sidebarMutedForeground: f.dark ? mix(c.comment, c.subtext, 0.4) : c.comment,
+    // Thread titles. T3 Code dims read threads to 75% opacity, so use full text
+    // colour: the title then stays brighter than the secondaryLabel metadata.
+    sidebarForeground: c.text,
+    sidebarMutedForeground: sidebarMuted,
     sidebarControlSurface: c.surface0,
     sidebarRowHover: c.surface0,
     sidebarRowActive: c.sel,
